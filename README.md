@@ -45,4 +45,4 @@ A csomag automatikusan telepíti a `/etc/udev/rules.d/70-roccat-kpm.rules` szab�
 
 ---
 
-*Megjegyzés: A projekt a nyílt forráskódú `roccat-tools` dokumentált USB HID protokollján alapul, AI-asszisztens segítségével, valós Linux/Xfce környezetben tesztelve készült (GPL-3.0).*
+*Megjegyzés: A projekt a nyílt forráskódú `roccat-tools` dokumentált USB HID protokollján alapul, AI-asszisztens segítségével, valós Linux/Xfce környezetben tesztelve készült (GPL-3.0). Nem hivatalos, független közösségi projekt; nem áll kapcsolatban a ROCCAT / Turtle Beach céggel, a ROCCAT a megfelelő tulajdonos bejegyzett védjegye.*
