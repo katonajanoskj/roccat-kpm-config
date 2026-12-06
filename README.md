@@ -26,16 +26,34 @@ A csomag automatikusan telepíti a `/etc/udev/rules.d/70-roccat-kpm.rules` szab�
 
 ## Használat
 
-- **Grafikus felület:** Start menü → *ROCCAT Kone Pure Military Beállító*, vagy terminálból: `roccat-kpm-config`
-- **Gyors állapotlekérdezés terminálból:**
+- **Grafikus felület:** Start menü → *ROCCAT Kone Pure Military Beállító*, vagy terminálból paraméterek nélkül:
   ```bash
-  roccat-kpm-config --status
+  roccat-kpm-config
   ```
-- **Gyors polling rate váltás (pl. GeForce NOW-hoz 125 Hz, normál játékhoz 1000 Hz):**
-  ```bash
-  roccat-kpm-config --polling-rate 125
-  roccat-kpm-config --polling-rate 1000
-  ```
+
+## Parancssori lehetőségek (CLI)
+
+A program terminálból, grafikus felület nélkül is használható — például gyors ellenőrzéshez vagy scriptekbe (pl. Cloud Gaming profilhoz) építve:
+
+| Kapcsoló | Leírás |
+| :--- | :--- |
+| `--status` | Kiírja az egér aktuális hardveres beállításait (firmware, aktív profil, polling rate, DPI fokozatok, LED, szenzor, LOD) |
+| `--polling-rate {125,250,500,1000}` | Azonnal átállítja az aktív profil USB polling rate értékét (Hz) |
+| `--version` | Kiírja a program verziószámát |
+| `-h`, `--help` | Megjeleníti a teljes parancssori súgót |
+
+### Példák
+
+```bash
+# Aktuális beállítások lekérdezése az egérből:
+roccat-kpm-config --status
+
+# Gyors polling rate váltás (pl. GeForce NOW / Cloud Gaminghez 125 Hz):
+roccat-kpm-config --polling-rate 125
+
+# Visszaállítás maximális teljesítményre (500 vagy 1000 Hz):
+roccat-kpm-config --polling-rate 1000
+```
 
 ## `.deb` csomag fordítása forrásból
 
