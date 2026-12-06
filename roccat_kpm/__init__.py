@@ -1,0 +1,2 @@
+"""ROCCAT Kone Pure Military beállító csomag."""
+__version__ = "1.0.0"
