@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG_NAME="roccat-kpm-config"
-VERSION="1.0.2"
+VERSION="1.0.3"
 ARCH="all"
 BUILD_ROOT="${SCRIPT_DIR}/build/${PKG_NAME}_${VERSION}_${ARCH}"
 DIST_DIR="${SCRIPT_DIR}/dist"

@@ -19,7 +19,7 @@ Modern, magyar nyelvű, natív Linux (GTK3 + Python) beállító alkalmazás és
 ## Telepítés `.deb` csomagból (Debian / Ubuntu / Linux Mint)
 
 ```bash
-sudo apt install ./dist/roccat-kpm-config_1.0.2_all.deb
+sudo apt install ./dist/roccat-kpm-config_1.0.3_all.deb
 ```
 
 A csomag automatikusan telepíti a `/etc/udev/rules.d/70-roccat-kpm.rules` szabályt is, így **`sudo` nélkül** eléri az egeret.
@@ -38,6 +38,7 @@ A program terminálból, grafikus felület nélkül is használható — példá
 | Kapcsoló | Leírás |
 | :--- | :--- |
 | `--status` | Kiírja az egér aktuális hardveres beállításait (firmware, aktív profil, polling rate, DPI fokozatok, LED, szenzor, LOD) |
+| `--profile {1,2,3,4,5}` | Azonnal átváltja az egér aktív hardveres profilját (1–5) |
 | `--polling-rate {125,250,500,1000}` | Azonnal átállítja az aktív profil USB polling rate értékét (Hz) |
 | `--version` | Kiírja a program verziószámát |
 | `-h`, `--help` | Megjeleníti a teljes parancssori súgót |
@@ -48,10 +49,14 @@ A program terminálból, grafikus felület nélkül is használható — példá
 # Aktuális beállítások lekérdezése az egérből:
 roccat-kpm-config --status
 
-# Gyors polling rate váltás (pl. GeForce NOW / Cloud Gaminghez 125 Hz):
-roccat-kpm-config --polling-rate 125
+# Profilváltás (pl. 2-es profilra):
+roccat-kpm-config --profile 2
 
-# Visszaállítás maximális teljesítményre (500 vagy 1000 Hz):
+# Profilváltás és azonnali polling rate beállítás egy parancsban:
+roccat-kpm-config --profile 2 --polling-rate 125
+
+# Gyors polling rate váltás az aktív profilon (pl. GeForce NOW-hoz 125 Hz, normál játékhoz 1000 Hz):
+roccat-kpm-config --polling-rate 125
 roccat-kpm-config --polling-rate 1000
 ```
 
