@@ -240,11 +240,14 @@ class RoccatKpmWindow(Gtk.Window):
 
         self.led_enable_chk = Gtk.CheckButton(label="ROCCAT logó világítás bekapcsolva")
         self.led_enable_chk.set_active(True)
+        self.led_enable_chk.connect("toggled", self._on_led_enable_toggled)
         grid.attach(self.led_enable_chk, 0, 0, 2, 1)
 
         grid.attach(Gtk.Label(label="Világítási effekt:", xalign=0.0), 0, 1, 1, 1)
         self.led_effect_combo = Gtk.ComboBoxText()
         for code, name in LIGHT_EFFECTS.items():
+            if code == 0:
+                continue  # A kikapcsolást a fenti pipa kezeli
             self.led_effect_combo.append(str(code), name)
         self.led_effect_combo.set_active_id("1")
         grid.attach(self.led_effect_combo, 1, 1, 1, 1)
@@ -356,6 +359,13 @@ class RoccatKpmWindow(Gtk.Window):
     def _on_sens_indep_toggled(self, chk):
         self.sens_y_scale.set_sensitive(chk.get_active())
 
+    def _on_led_enable_toggled(self, chk):
+        enabled = chk.get_active()
+        self.led_effect_combo.set_sensitive(enabled)
+        self.color_flow_chk.set_sensitive(enabled)
+        self.led_speed_scale.set_sensitive(enabled)
+        self.led_color_btn.set_sensitive(enabled)
+
     def _set_status(self, msg: str):
         self.status_label.set_text(msg)
 
@@ -465,13 +475,15 @@ class RoccatKpmWindow(Gtk.Window):
         self.sens_y_scale.set_value(s.sensitivity_y)
         self.sens_y_scale.set_sensitive(s.xy_sync)
 
-        self.led_enable_chk.set_active(s.light_enabled)
-        self.led_effect_combo.set_active_id(str(s.light_effect))
+        led_on = s.light_enabled and s.light_effect != 0
+        self.led_enable_chk.set_active(led_on)
+        self.led_effect_combo.set_active_id(str(s.light_effect if s.light_effect != 0 else 1))
         self.color_flow_chk.set_active(s.color_flow)
         self.led_speed_scale.set_value(s.light_speed)
         self.led_color_btn.set_rgba(
             Gdk.RGBA(s.light_r / 255.0, s.light_g / 255.0, s.light_b / 255.0, 1.0)
         )
+        self._on_led_enable_toggled(self.led_enable_chk)
 
         self.as_enable_chk.set_active(s.angle_snap_enabled)
         self.as_scale.set_value(s.angle_snap_value)
@@ -504,6 +516,7 @@ class RoccatKpmWindow(Gtk.Window):
         g = max(0, min(255, int(round(rgba.green * 255))))
         b = max(0, min(255, int(round(rgba.blue * 255))))
 
+        led_on = self.led_enable_chk.get_active()
         settings = ProfileSettings(
             profile_index=self.active_profile,
             xy_sync=self.sens_indep_chk.get_active(),
@@ -514,10 +527,10 @@ class RoccatKpmWindow(Gtk.Window):
             cpi_y=[int(s.get_value()) for s in self.cpi_y_spins],
             cpi_startup_level=startup,
             polling_rate_hz=polling_hz,
-            light_enabled=self.led_enable_chk.get_active(),
+            light_enabled=led_on,
             light_custom_rgb=True,
-            color_flow=self.color_flow_chk.get_active(),
-            light_effect=int(self.led_effect_combo.get_active_id() or "1"),
+            color_flow=self.color_flow_chk.get_active() if led_on else False,
+            light_effect=int(self.led_effect_combo.get_active_id() or "1") if led_on else 0,
             light_speed=int(round(self.led_speed_scale.get_value())),
             light_index=0xFF,
             light_r=r,

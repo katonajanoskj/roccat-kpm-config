@@ -16,7 +16,7 @@ Modern, magyar nyelvű, natív Linux (GTK3 + Python) beállító alkalmazás és
 ## Telepítés `.deb` csomagból (Debian / Ubuntu / Linux Mint)
 
 ```bash
-sudo apt install ./dist/roccat-kpm-config_1.0.1_all.deb
+sudo apt install ./dist/roccat-kpm-config_1.0.2_all.deb
 ```
 
 A csomag automatikusan telepíti a `/etc/udev/rules.d/70-roccat-kpm.rules` szabályt is, így **`sudo` nélkül** eléri az egeret.
