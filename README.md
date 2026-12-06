@@ -1,5 +1,8 @@
 # ROCCAT Kone Pure Military Beállító (`roccat-kpm-config`)
 
+> [!WARNING]
+> **Tesztelés / hibakeresés alatt (Beta)** — A szoftver jelenleg aktív tesztelés alatt áll. Visszajelzéseket és hibajelentéseket szívesen fogadok az *Issues* fülön!
+
 Modern, magyar nyelvű, natív Linux (GTK3 + Python) beállító alkalmazás és parancssori eszköz a **ROCCAT Kone Pure Military** (`1e7d:2dbf`) és **ROCCAT Kone Pure Optical Black** (`1e7d:2dc2`) gamer egerekhez — `roccat-tools` és `piper` nélkül, közvetlen USB `hidraw` kommunikációval.
 
 ## Támogatott funkciók
