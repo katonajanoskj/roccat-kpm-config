@@ -1,4 +1,5 @@
 # ROCCAT Kone Pure Military (1e7d:2dbf) & Optical Black (1e7d:2dc2)
-# Engedélyezi a bejelentkezett felhasználónak a hidraw elérést (sudo nélkül)
+# Fontos: a 70-es sorszám a systemd 73-seat-late.rules előtt fut, így a TAG+="uaccess"
+# automatikusan olvasási/írási jogot ad a bejelentkezett felhasználónak (sudo nélkül).
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2dbf", TAG+="uaccess", MODE="0660"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2dc2", TAG+="uaccess", MODE="0660"

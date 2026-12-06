@@ -404,7 +404,7 @@ class RoccatKpmDevice:
         except PermissionError as exc:
             raise RoccatPermissionError(
                 f"Nincs írási/olvasási jogosultság ehhez: {self.hidraw_path}. "
-                "Telepítsd a 99-roccat-kpm.rules udev szabályt!"
+                "Telepítsd a 70-roccat-kpm.rules udev szabályt!"
             ) from exc
         except OSError as exc:
             raise RoccatError(f"Nem sikerült megnyitni az eszközt ({self.hidraw_path}): {exc}") from exc

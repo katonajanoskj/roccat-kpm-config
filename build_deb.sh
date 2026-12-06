@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG_NAME="roccat-kpm-config"
-VERSION="1.0.0"
+VERSION="1.0.1"
 ARCH="all"
 BUILD_ROOT="${SCRIPT_DIR}/build/${PKG_NAME}_${VERSION}_${ARCH}"
 DIST_DIR="${SCRIPT_DIR}/dist"
@@ -34,8 +34,8 @@ exec python3 /usr/lib/roccat-kpm-config/roccat_kpm_config.py "$@"
 EOF
 chmod 0755 "${BUILD_ROOT}/usr/bin/roccat-kpm-config"
 
-# udev szabály
-install -m 0644 "${SCRIPT_DIR}/99-roccat-kpm.rules" "${BUILD_ROOT}/etc/udev/rules.d/99-roccat-kpm.rules"
+# udev szabály (70-es sorszám, hogy a 73-seat-late.rules feldolgozza a TAG+="uaccess"-t)
+install -m 0644 "${SCRIPT_DIR}/70-roccat-kpm.rules" "${BUILD_ROOT}/etc/udev/rules.d/70-roccat-kpm.rules"
 
 # Ikon és dokumentáció
 install -m 0644 "${SCRIPT_DIR}/assets/${PKG_NAME}.svg" \
@@ -83,7 +83,7 @@ cat << 'EOF' > "${BUILD_ROOT}/DEBIAN/postinst"
 set -e
 if command -v udevadm >/dev/null 2>&1; then
     udevadm control --reload-rules || true
-    udevadm trigger --subsystem-match=hidraw || true
+    udevadm trigger --action=change --subsystem-match=hidraw || true
 fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
