@@ -12,7 +12,7 @@ Modern, magyar nyelvű, natív Linux (GTK3 + Python) beállító alkalmazás és
 - **Hardveres érzékenység:** −5 .. +5 (szinkronizált vagy független X/Y)
 - **RGB logó világítás:** egyéni RGB színválasztó, effektek (Folyamatos, Villogás, Lélegzés, Szívverés, Ki), sebesség (1–3), Color Flow
 - **Szenzor beállítások:** Angle Snapping (ki/be + 1–6 erősség), Sensor Alignment (−30° .. +30°), Distance Control Unit / emelési távolság (LOD)
-- **Mind a 9 gomb + mind a 9 Easy-Shift[+] gomb** átkiosztása
+- **Mind a 9 gomb + mind a 9 Easy-Shift[+] gomb** kiosztása
 - **Profil export / import** JSON fájlba
 - **Firmware verzió** kiolvasása
 
